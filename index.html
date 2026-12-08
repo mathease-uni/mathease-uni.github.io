@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mathease Uni | Mathematics Tutoring &amp; 3D Mathematical Animations</title>
+  <meta name="description" content="Master university and secondary mathematics with 1-on-1 tutoring, custom 3D Blender &amp; Manim animations, and free practice PDFs from Mathease Uni." />
+  <link rel="icon" type="image/png" href="assets/mathease-uni-logo.png" />
+  <style>
+    :root {
+      --bg-primary: #0b0e14;
+      --bg-secondary: #131822;
+      --bg-card: #19202e;
+      --text-primary: #f3f6fc;
+      --text-secondary: #9aa7bd;
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --border: #263042;
+      --radius: 12px;
+      --max-width: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header & Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 14, 20, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 70px;
+    }
+
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand img {
+      height: 38px;
+      width: auto;
+      border-radius: 6px;
+      object-fit: contain;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .nav-links a:not(.btn) {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:not(.btn):hover {
+      color: var(--text-primary);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.93rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: 1px solid transparent;
+      text-align: center;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #052e16;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      color: #ffffff;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--text-primary);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .btn-sm {
+      padding: 8px 16px;
+      font-size: 0.88rem;
+    }
+
+    .btn-group-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 68px 0 64px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.15;
+      font-weight: 800;
+      margin-bottom: 18px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+      margin-bottom: 24px;
+      max-width: 560px;
+    }
+
+    .tutor-strip {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      padding: 12px 16px;
+      border-radius: var(--radius);
+      margin-bottom: 28px;
+      max-width: 520px;
+    }
+
+    .tutor-strip img {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--accent);
+    }
+
+    .tutor-meta strong {
+      display: block;
+      font-size: 0.98rem;
+      color: var(--text-primary);
+    }
+
+    .tutor-meta span {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-video-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero-video-card video {
+      width: 100%;
+      border-radius: 8px;
+      display: block;
+      background: #000;
+    }
+
+    .video-caption {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Sections */
+    section {
+      padding: 72px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header {
+      margin-bottom: 42px;
+      max-width: 680px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 800;
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+
+    .section-header p {
+      color: var(--text-secondary);
+      font-size: 1.02rem;
+    }
+
+    /* Cards & Grids */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-featured {
+      border-color: var(--accent);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.08) 0%, var(--bg-card) 100%);
+    }
+
+    .card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+    }
+
+    .quote-label {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 8px 0 14px;
+    }
+
+    .card p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+
+    .feature-list {
+      list-style: none;
+      margin-bottom: 26px;
+    }
+
+    .feature-list li {
+      font-size: 0.93rem;
+      color: var(--text-primary);
+      padding: 6px 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .feature-list li::before {
+      content: "✓";
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Animation Showcase */
+    .showcase-media {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #070a0f;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .showcase-media video,
+    .showcase-media iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      object-fit: cover;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    /* Animation Commissioning Callout */
+    .commission-box {
+      margin-top: 36px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .commission-box h3 {
+      font-size: 1.4rem;
+      margin-bottom: 10px;
+    }
+
+    .commission-box p {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      margin-bottom: 14px;
+    }
+
+    .commission-steps {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.88rem;
+      color: var(--text-primary);
+    }
+
+    .commission-steps li {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 6px;
+    }
+
+    /* PDF Resources */
+    .pdf-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .pdf-info h4 {
+      font-size: 1.08rem;
+      margin-bottom: 6px;
+    }
+
+    .pdf-info p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    /* Inquiry Form Section */
+    .inquiry-wrapper {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      background: var(--bg-card);
+      border: 1px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 38px;
+    }
+
+    .inquiry-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .form-status {
+      font-size: 0.9rem;
+      color: var(--accent);
+      display: none;
+      margin-top: 6px;
+    }
+
+    .direct-panel {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .direct-panel h3 {
+      font-size: 1.3rem;
+      margin-bottom: 8px;
+    }
+
+    .direct-panel p {
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+    }
+
+    /* Footer */
+    footer {
+      padding: 36px 0;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .hero-grid,
+      .grid-3,
+      .grid-2,
+      .commission-box,
+      .inquiry-wrapper {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links a:not(.btn) {
+        display: none;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .pdf-card {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .inquiry-wrapper {
+        padding: 24px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <img src="assets/mathease-uni-logo.png" alt="Mathease Uni Logo" />
+        Mathease Uni
+      </a>
+      <nav class="nav-links">
+        <a href="#tutoring">Tutoring</a>
+        <a href="#animations">Animations</a>
+        <a href="#resources">Practice PDFs</a>
+        <a href="#book" class="btn btn-primary btn-sm">Start Inquiry</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="badge">Mathematics Tutoring &amp; Visual Production</span>
+        <h1>Understand Complex Math Visually. Master Every Step.</h1>
+        <p>
+          Personalized 1-on-1 mathematics tutoring for university and secondary exams, plus custom 3D Blender &amp; Manim visual animations created for educators, researchers, and YouTube channels.
+        </p>
+
+        <div class="tutor-strip">
+          <img src="assets/samuel-portrait.jpg" alt="Samuel Ifeoluwa Akanni" />
+          <div class="tutor-meta">
+            <strong>Samuel Ifeoluwa Akanni</strong>
+            <span>First-Class B.Sc. Mathematics &middot; M.Sc. Mathematical Modeling Researcher</span>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#book" class="btn btn-primary">Book Tutoring / Request Quote</a>
+          <a href="#animations" class="btn btn-outline">Commission an Animation</a>
+          <a href="#resources" class="btn btn-outline">Free Practice PDFs</a>
+        </div>
+      </div>
+
+      <div class="hero-video-card">
+        <video autoplay loop muted playsinline controls>
+          <source src="assets/portfolio-demo.mp4" type="video/mp4" />
+          Your browser does not support HTML5 video.
+        </video>
+        <div class="video-caption">
+          <span>3D Mathematical Surface Render</span>
+          <span>Blender Python</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tutoring Section -->
+  <section id="tutoring">
+    <div class="container">
+      <div class="section-header">
+        <h2>1-on-1 Online Mathematics Tutoring</h2>
+        <p>
+          Clear, step-by-step derivations with zero skipped algebraic steps. Live interactive sessions tailored to your syllabus, course level, and exam goals.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <!-- Tier 1 -->
+        <div class="card">
+          <div>
+            <h3>Single Diagnostic &amp; Focus Session</h3>
+            <div class="quote-label">Custom Rate &middot; Message for Quote</div>
+            <p>Ideal for clearing a specific topic bottleneck, assignment review, or targeted exam revision.</p>
+            <ul class="feature-list">
+              <li>Live 60-minute interactive whiteboard session</li>
+              <li>Complete step-by-step worked solutions</li>
+              <li>Session annotated notes exported as PDF</li>
+              <li>Calculus, Linear Algebra, ODEs, or Further Math</li>
+            </ul>
+          </div>
+          <div class="btn-group-stack">
+            <a href="#book" onclick="presetInquiry('1-on-1 Tutoring: Single Focus Session')" class="btn btn-primary">Request Session Rate</a>
+            <a href="https://wa.me/2347046368260?text=Hello%20Samuel,%20I%20would%20like%20to%20book%20a%20Single%20Tutoring%20Session%20and%20ask%20about%20rates." target="_blank" rel="noopener" class="btn btn-outline">Chat on WhatsApp</a>
+          </div>
+        </div>
+
+        <!-- Tier 2 -->
+        <div class="card card-featured">
+          <div>
+            <span class="badge">Most Popular</span>
+            <h3>Monthly Mastery Coaching</h3>
+            <div class="quote-label">Flexible Monthly Plan &middot; Message for Quote</div>
+            <p>Consistent weekly coaching designed to build deep conceptual intuition and raise exam grades.</p>
+            <ul class="feature-list">
+              <li>Weekly 60-minute live 1-on-1 sessions</li>
+              <li>Custom practice problem sets after each class</li>
+              <li>Direct Q&amp;A support between sessions</li>
+              <li>Visual intuition breakdowns for abstract proofs</li>
+            </ul>
+          </div>
+          <div class="btn-group-stack">
+            <a href="#book" onclick="presetInquiry('1-on-1 Tutoring: Monthly Mastery Plan')" class="btn btn-primary">Request Plan Details</a>
+            <a href="https://wa.me/2347046368260?text=Hello%20Samuel,%20I%20am%20interested%20in%20the%20Monthly%20Mastery%20Tutoring%20Plan.%20Please%20share%20details." target="_blank" rel="noopener" class="btn btn-outline">Chat on WhatsApp</a>
+          </div>
+        </div>
+
+        <!-- Tier 3 -->
+        <div class="card">
+          <div>
+            <h3>Exam Intensive Sprint</h3>
+            <div class="quote-label">Tailored Schedule &middot; Message for Quote</div>
+            <p>Accelerated multi-session preparation for university finals, resits, or standardized math exams.</p>
+            <ul class="feature-list">
+              <li>High-frequency sessions scheduled around your exam date</li>
+              <li>Timed past-paper drills &amp; error diagnostics</li>
+              <li>Theorem &amp; formula summary cheat sheets</li>
+              <li>Flexible scheduling across time zones</li>
+            </ul>
+          </div>
+          <div class="btn-group-stack">
+            <a href="#book" onclick="presetInquiry('1-on-1 Tutoring: Exam Intensive Sprint')" class="btn btn-primary">Request Sprint Rate</a>
+            <a href="https://wa.me/2347046368260?text=Hello%20Samuel,%20I%20want%20to%20inquire%20about%20the%20Exam%20Intensive%20Sprint%20tutoring%20package." target="_blank" rel="noopener" class="btn btn-outline">Chat on WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Animations Showcase Section -->
+  <section id="animations">
+    <div class="container">
+      <div class="section-header">
+        <h2>Custom 3D Blender &amp; Manim Animations</h2>
+        <p>
+          Original mathematical animations, technical concept explainers, and 3D visualizations produced for YouTube channels, online courses, and research presentations.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <!-- Project 1: Local Blender Render -->
+        <div class="card">
+          <div>
+            <div class="showcase-media">
+              <video autoplay loop muted playsinline controls>
+                <source src="assets/portfolio-demo.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div class="tag-row">
+              <span class="tag">Blender Python</span>
+              <span class="tag">3D Calculus</span>
+              <span class="tag">Cycles Render</span>
+            </div>
+            <h3>3D Parametric Surface &amp; Topology Renders</h3>
+            <p>
+              Programmatically generated 3D surfaces, vector fields, and geometric transformations rendered with smooth camera motion and studio lighting.
+            </p>
+          </div>
+          <a href="#book" onclick="presetInquiry('Custom 3D Blender Animation')" class="btn btn-outline">Request Similar 3D Render</a>
+        </div>
+
+        <!-- Project 2: Local Concept Visual -->
+        <div class="card">
+          <div>
+            <div class="showcase-media">
+              <video muted playsinline controls>
+                <source src="assets/lyon-event-visual.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div class="tag-row">
+              <span class="tag">Visual Concept</span>
+              <span class="tag">Technical Storytelling</span>
+              <span class="tag">Motion Graphics</span>
+            </div>
+            <h3>Lyon Event Foundation Model &mdash; Visual Concept</h3>
+            <p>
+              Clean technical motion design translating complex modeling architectures into intuitive, easy-to-follow visual sequences.
+            </p>
+          </div>
+          <a href="#book" onclick="presetInquiry('Technical Explainer Animation')" class="btn btn-outline">Commission Technical Visual</a>
+        </div>
+
+        <!-- Project 3: YouTube Embed 1 -->
+        <div class="card">
+          <div>
+            <div class="showcase-media">
+              <iframe
+                src="https://www.youtube.com/embed/1ZxHyOSSlsc"
+                title="Mathease Uni Original Visual Tutorial 1"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+              </iframe>
+            </div>
+            <div class="tag-row">
+              <span class="tag">Mathease Uni</span>
+              <span class="tag">Original Production</span>
+              <span class="tag">Visual Explanation</span>
+            </div>
+            <h3>Conceptual Mathematics Explainer</h3>
+            <p>
+              Full end-to-end production combining structured mathematical derivations, custom visual animations, and clear step-by-step narration.
+            </p>
+          </div>
+          <a href="https://youtu.be/1ZxHyOSSlsc" target="_blank" rel="noopener" class="btn btn-outline">Watch on YouTube</a>
+        </div>
+
+        <!-- Project 4: YouTube Embed 2 -->
+        <div class="card">
+          <div>
+            <div class="showcase-media">
+              <iframe
+                src="https://www.youtube.com/embed/Jz1P5F3sY2w"
+                title="Mathease Uni Original Visual Tutorial 2"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+              </iframe>
+            </div>
+            <div class="tag-row">
+              <span class="tag">Mathease Uni</span>
+              <span class="tag">Worked Derivations</span>
+              <span class="tag">YouTube Tutorial</span>
+            </div>
+            <h3>Step-by-Step Mathematical Walkthrough</h3>
+            <p>
+              Deep-dive problem solving and visual proof intuition crafted to help university students master challenging topics quickly.
+            </p>
+          </div>
+          <a href="https://youtu.be/Jz1P5F3sY2w" target="_blank" rel="noopener" class="btn btn-outline">Watch on YouTube</a>
+        </div>
+      </div>
+
+      <!-- Dedicated Animation Commissioning & Contact Box -->
+      <div class="commission-box">
+        <div>
+          <span class="badge">Need a Custom Animation?</span>
+          <h3>Commission a 3D Blender or Manim Animation</h3>
+          <p>
+            Looking for custom visual animations for your YouTube channel, university lecture, research presentation, or course? Fill out the inquiry form below or message directly with your script and equations for a custom quote.
+          </p>
+          <ul class="commission-steps">
+            <li>1. Share Topic or Script</li>
+            <li>2. Get Custom Quote &amp; Timeline</li>
+            <li>3. Receive 1080p/2K MP4</li>
+          </ul>
+        </div>
+        <div class="btn-group-stack">
+          <a href="#book" onclick="presetInquiry('Custom 3D Blender / Manim Animation')" class="btn btn-primary">
+            Fill Animation Inquiry Form
+          </a>
+          <a href="https://wa.me/2347046368260?text=Hello%20Samuel,%20I%20would%20like%20to%20commission%20a%20custom%203D%20Blender%20/%20Manim%20animation.%20Here%20are%20my%20project%20details:" target="_blank" rel="noopener" class="btn btn-outline">
+            Message on WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Practice PDFs Section -->
+  <section id="resources">
+    <div class="container">
+      <div class="section-header">
+        <h2>Free Practice PDFs &amp; Survival Kits</h2>
+        <p>
+          Download structured reference sheets and worked algebra &amp; calculus guides from Mathease Uni.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="pdf-card">
+          <div class="pdf-info">
+            <h4>Differentiation Cheat Sheet</h4>
+            <p>Essential derivative rules, chain/product/quotient formulas, and quick-reference examples (PDF).</p>
+          </div>
+          <a href="assets/differentiation-cheat-sheet.pdf" download class="btn btn-primary btn-sm">Download PDF</a>
+        </div>
+
+        <div class="pdf-card">
+          <div class="pdf-info">
+            <h4>Mathease Uni Algebra Survival Kit</h4>
+            <p>Core algebraic identities, factorization techniques, and step-by-step problem drills (PDF).</p>
+          </div>
+          <a href="assets/algebra-survival-kit.pdf" download class="btn btn-primary btn-sm">Download PDF</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Inquiry Form & Direct Contact Section -->
+  <section id="book" style="border-bottom: none;">
+    <div class="container">
+      <div class="section-header">
+        <h2>Send an Inquiry or Request a Quote</h2>
+        <p>
+          Fill out your details below to inquire about 1-on-1 tutoring rates or custom 3D/Manim animation projects, or jump straight to WhatsApp or email.
+        </p>
+      </div>
+
+      <div class="inquiry-wrapper">
+        <!-- Interactive Form -->
+        <form id="inquiryForm" class="inquiry-form" onsubmit="handleFormSubmit(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="clientName">Your Name *</label>
+              <input type="text" id="clientName" name="name" placeholder="e.g. David Okafor" required />
+            </div>
+            <div class="form-group">
+              <label for="clientEmail">Your Email Address *</label>
+              <input type="email" id="clientEmail" name="email" placeholder="you@example.com" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="serviceType">What do you need help with? *</label>
+            <select id="serviceType" name="service" required>
+              <option value="Custom 3D Blender / Manim Animation">Custom 3D Blender / Manim Animation</option>
+              <option value="Technical Explainer Animation">Technical / Research Explainer Animation</option>
+              <option value="1-on-1 Tutoring: Single Focus Session">1-on-1 Tutoring: Single Focus Session</option>
+              <option value="1-on-1 Tutoring: Monthly Mastery Plan">1-on-1 Tutoring: Monthly Mastery Plan</option>
+              <option value="1-on-1 Tutoring: Exam Intensive Sprint">1-on-1 Tutoring: Exam Intensive Sprint</option>
+              <option value="Other Mathematics / Visual Inquiry">Other Mathematics / Visual Inquiry</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="projectDetails">Topic, Equations, or Project Details *</label>
+            <textarea id="projectDetails" name="details" rows="4" placeholder="Share your math topic, exam date, or animation concept/script length..." required></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Send Inquiry via Email</button>
+            <button type="button" onclick="sendViaWhatsApp()" class="btn btn-outline">Send Form via WhatsApp</button>
+          </div>
+          <div id="formStatus" class="form-status">Opening your message client with your inquiry details...</div>
+        </form>
+
+        <!-- Clean Direct Action Panel (No raw email/number exposed in text) -->
+        <div class="direct-panel">
+          <div>
+            <span class="badge">Instant Direct Contact</span>
+            <h3>Prefer Direct Messaging?</h3>
+            <p>
+              Click any button below to launch a direct chat on WhatsApp, open a pre-addressed email, or view my professional profile and research portfolio.
+            </p>
+          </div>
+
+          <div class="btn-group-stack">
+            <a href="https://wa.me/2347046368260?text=Hello%20Samuel,%20I%20visited%20Mathease%20Uni%20and%20would%20like%20to%20inquire%20about%20tutoring%20or%20a%20custom%20animation." target="_blank" rel="noopener" class="btn btn-primary">
+              Chat on WhatsApp
+            </a>
+            <a href="mailto:akannisml@gmail.com?subject=Mathease%20Uni%20Inquiry" class="btn btn-outline">
+              Send Direct Email
+            </a>
+            <a href="https://www.linkedin.com/in/akanni-samuel" target="_blank" rel="noopener" class="btn btn-outline">
+              Connect on LinkedIn
+            </a>
+            <a href="https://samuel-akanni-portfolio.pages.dev/" target="_blank" rel="noopener" class="btn btn-outline">
+              Main Academic Portfolio
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <div>&copy; 2026 Mathease Uni &mdash; Samuel Ifeoluwa Akanni. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="https://wa.me/2347046368260?text=Hello%20Samuel,%20I%20visited%20Mathease%20Uni." target="_blank" rel="noopener">WhatsApp</a>
+        <a href="mailto:akannisml@gmail.com?subject=Mathease%20Uni%20Inquiry">Email</a>
+        <a href="https://www.linkedin.com/in/akanni-samuel" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://samuel-akanni-portfolio.pages.dev/" target="_blank" rel="noopener">Main Portfolio</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Form Script -->
+  <script>
+    function presetInquiry(serviceName) {
+      const select = document.getElementById('serviceType');
+      if (select) {
+        select.value = serviceName;
+      }
+    }
+
+    function getFormValues() {
+      return {
+        name: document.getElementById('clientName').value.trim(),
+        email: document.getElementById('clientEmail').value.trim(),
+        service: document.getElementById('serviceType').value,
+        details: document.getElementById('projectDetails').value.trim()
+      };
+    }
+
+    function handleFormSubmit(event) {
+      event.preventDefault();
+      const { name, email, service, details } = getFormValues();
+      const subject = encodeURIComponent(`Mathease Uni Inquiry: ${service} (${name})`);
+      const body = encodeURIComponent(
+        `Hello Samuel,\n\n` +
+        `Name: ${name}\n` +
+        `Reply Email: ${email}\n` +
+        `Service Requested: ${service}\n\n` +
+        `Project / Topic Details:\n${details}`
+      );
+      const status = document.getElementById('formStatus');
+      status.style.display = 'block';
+      window.location.href = `mailto:akannisml@gmail.com?subject=${subject}&body=${body}`;
+    }
+
+    function sendViaWhatsApp() {
+      const { name, email, service, details } = getFormValues();
+      if (!name || !details) {
+        alert('Please enter your name and project/topic details first.');
+        return;
+      }
+      const text = encodeURIComponent(
+        `Hello Samuel, I am reaching out from Mathease Uni.\n\n` +
+        `*Name:* ${name}\n` +
+        `*Email:* ${email || 'Not provided'}\n` +
+        `*Service:* ${service}\n` +
+        `*Details:* ${details}`
+      );
+      const status = document.getElementById('formStatus');
+      status.style.display = 'block';
+      window.open(`https://wa.me/2347046368260?text=${text}`, '_blank', 'noopener');
+    }
+  </script>
+
+</body>
+</html>
